@@ -10,7 +10,7 @@ public class validadorCPF{
 
         //Loop para pegar cada digito separadamente
         // resto/=10 serve para remover o digito a cada rodada
-        for (long resto = novenumero, multiplicador = 2; resto > 0; resto /= 10, multiplicador++) {
+        for (long resto = novenumero, multiplicador = 10; resto > 0; resto /= 10, multiplicador--) {
             int diginum = (int) (resto % 10);
             soma += diginum * multiplicador;
         }
@@ -21,24 +21,26 @@ public class validadorCPF{
             digito1 = 0;
         }
         //adiconar o digito descoberto ao cpf
-        long adiciona = novenumero * 10 + digito1;
+        long adiciona = novenumero * 10 + digito1;// adiciona o 1º digito no CPF
+
         int somatwo = 0;
-        for (long resto = adiciona, multiplicador = 2; resto > 0; resto /= 10, multiplicador++) {
+        for (long resto = adiciona, multiplicador = 11; resto > 0; resto /= 10, multiplicador--) {
             int diginum = (int) (resto % 10);
             somatwo += diginum * multiplicador;
         }
-        int modulotwo = soma / 11;
-        int digito2 = 11 - modulo;
+        int modulotwo = somatwo % 11;
+        int digito2 = 11 - modulotwo;
         if (digito2 >= 10) {
             digito2 = 0;
         }
         // resultado final
         int resultado = (int) (novenumero * 100 + digito1 * 10 + digito2);
 
+        //compara o CPF que foi feito o calculo com o do usuario
         if (resultado % 100 == verificadores) {
             System.out.println("CPF VÁLIDO!!");
         } else {
             System.out.println("CPF INVÁLIDO!!");
         }
     }
-    }
+}
